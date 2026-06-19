@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "PRISM: Streamlit App",
+            "type": "python",
+            "request": "launch",
+            "module": "streamlit",
+            "args": ["run", "app.py", "--server.port=8501"],
+            "cwd": "C:\\prism",
+            "python": "C:\\rag-conversational-engine\\.venv\\Scripts\\python.exe",
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "C:\\prism"
+            }
+        },
+        {
+            "name": "PRISM: Seed Database",
+            "type": "python",
+            "request": "launch",
+            "program": "scripts/seed_employees.py",
+            "cwd": "C:\\prism",
+            "python": "C:\\rag-conversational-engine\\.venv\\Scripts\\python.exe",
+            "console": "integratedTerminal"
+        }
+    ]
+}

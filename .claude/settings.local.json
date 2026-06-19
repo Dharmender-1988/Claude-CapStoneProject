@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:85012)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(/c/rag-conversational-engine/.venv/Scripts/streamlit.exe run *)",
+      "Bash(netstat -tuln)",
+      "Bash(curl -s http://localhost:8501)",
+      "Bash(taskkill /F /IM python.exe)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(/c/rag-conversational-engine/.venv/Scripts/streamlit --version)",
+      "Bash(curl -s http://localhost:49362)",
+      "Bash(curl -s http://localhost:49362/_stcore/health)",
+      "Bash(curl -s -I http://localhost:61164)",
+      "Bash(STREAMLIT_CLI_TELEMETRY_OPTOUT=true /c/Users/vmuser/AppData/Local/Programs/Python/Python314/Scripts/streamlit.exe run app.py)",
+      "Bash(curl -s http://localhost:8501/_stcore/health)",
+      "Bash(python -c \"import app; print\\('App imports OK'\\)\")",
+      "Bash(curl -s http://localhost:8501/app.html)",
+      "Bash(streamlit --version)",
+      "Bash(ls -la \"/c/Users/vmuser/AppData/Local/Programs/Python/Python314/Scripts/streamlit\" 2>&1 | head -5)",
+      "Bash(curl -s http://localhost:53782)",
+      "Bash(curl -s -I http://localhost:50087)",
+      "Bash(python -c \"from agents import __version__ if hasattr\\(__import__\\('agents', fromlist=['__version__']\\), '__version__'\\) else ''; print\\('agents version check complete'\\)\")",
+      "Bash(pip show *)",
+      "Bash(curl -s http://localhost:59475)",
+      "Bash(python -c \"from prism_agents.orchestrator import build_orchestrator; print\\('Orchestrator built successfully'\\)\")",
+      "Bash(python -c \"from prism_agents.orchestrator import build_orchestrator; print\\('✓ Orchestrator built successfully'\\)\")",
+      "Bash(which python3 *)",
+      "Bash(curl -s -I http://localhost:52055)",
+      "Bash(curl -s -I http://localhost:8501)",
+      "Bash(python -c ' *)",
+      "Bash(python -c \"import pptx; print\\('python-pptx available'\\)\")",
+      "Bash(pip install *)",
+      "Bash(python create_pitch_deck.py)",
+      "Bash(awk '{sum+=$1} END {print \"~100 KB total\"}')",
+      "Bash(echo \"Both in: C:\\\\\\\\prism\\\\\\\\\")",
+      "Bash(awk '{print $9, \"\\(\"$5\"\\)\"}')"
+    ]
+  }
+}

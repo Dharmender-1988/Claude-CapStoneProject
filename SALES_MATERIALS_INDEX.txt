@@ -1,0 +1,402 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    PRISM SALES PITCH MATERIALS – INDEX
+═══════════════════════════════════════════════════════════════════════════════
+
+PROJECT: PRISM – Persistent Retrieval & Intelligence Synthesis Machine
+CREATED: June 16, 2026
+VERSION: 1.0 (Complete Sales Package)
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK ACCESS GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 MAIN PRESENTATION DECK:
+   File: PRISM_Sales_Pitch.pptx (48 KB)
+   Purpose: 15-slide professionally designed PowerPoint for pitching PRISM
+   Format: .pptx (editable)
+   Duration: 12-15 minutes presentation + 15 minutes Q&A
+   Color Scheme: Purple (#667eea) + Pink (#f093fb) with white backgrounds
+   Use Case: Investors, clients, stakeholders, conferences
+
+📝 SPEAKER NOTES (MOST IMPORTANT – READ THIS FIRST):
+   File: SPEAKER_NOTES.md (20 KB)
+   Contains:
+     • Complete opening statement (ready to present)
+     • Talking points for every slide
+     • 8+ objections with bridge responses
+     • Audience-specific strategies (investors/enterprise/technical)
+     • Technical Q&A prep
+     • Soft close techniques
+   Usage: Print or keep on second screen while presenting
+
+📋 PITCH DECK GUIDE (SUPPLEMENTARY):
+   File: PITCH_DECK_GUIDE.md (7.7 KB)
+   Contains:
+     • Slide-by-slide breakdown
+     • Key talking points matrix
+     • Presenter tips & engagement tactics
+     • Customization ideas by audience
+   Usage: Quick reference, customization planning
+
+🚀 SALES MATERIALS README (OPERATIONAL GUIDE):
+   File: README_SALES_MATERIALS.md
+   Contains:
+     • Quick start checklist
+     • Pacing & timing breakdown
+     • Delivery formats (in-person, video, PDF, cloud)
+     • Post-pitch follow-up procedures
+     • Troubleshooting guide
+     • Measurement & feedback loop
+   Usage: Operational procedures, follow-up management
+
+═══════════════════════════════════════════════════════════════════════════════
+FILE LOCATIONS (All in C:\prism\)
+═══════════════════════════════════════════════════════════════════════════════
+
+PRESENTATION:
+  C:\prism\PRISM_Sales_Pitch.pptx
+
+PRESENTER MATERIALS:
+  C:\prism\SPEAKER_NOTES.md
+  C:\prism\PITCH_DECK_GUIDE.md
+  C:\prism\README_SALES_MATERIALS.md
+  C:\prism\SALES_MATERIALS_INDEX.txt (this file)
+
+APPLICATION DEMO:
+  C:\prism\app.py (main Streamlit app)
+  Run: streamlit run app.py
+  Access: http://localhost:8501
+
+═══════════════════════════════════════════════════════════════════════════════
+SLIDE CONTENTS (15 SLIDES)
+═══════════════════════════════════════════════════════════════════════════════
+
+1.  Title Slide
+    "PRISM – Persistent Retrieval & Intelligence Synthesis Machine"
+
+2.  The Problem
+    Hallucinations, fragmented data, compliance issues, trust
+
+3.  The Solution
+    Claude-powered, groundedness scoring, security, transparency
+
+4.  Core Capabilities
+    Intelligence + Safety (two-column layout)
+
+5.  Technology Stack
+    Claude Haiku, GPT-4o, ChromaDB, SQLite, SQLAlchemy, Streamlit
+
+6.  System Architecture
+    Multi-agent orchestration flow diagram
+
+7.  Enterprise Security
+    5-layer defense, audit trails, rate limiting
+
+8.  Beautiful UI
+    Chat interface + management dashboards (two-column layout)
+
+9.  Real-World Use Cases
+    HR, news/research, knowledge management, support, analytics
+
+10. Why Choose PRISM
+    5 differentiators vs. competitors
+
+11. Roadmap
+    Phase 1-4: Core, MCP, Cloud, Analytics
+
+12. Proven Performance
+    Quality & operational metrics (two-column layout)
+
+13. Getting Started
+    5-step setup (30 minutes to value)
+
+14. Investment & ROI
+    Business case: cost, time savings, risk reduction
+
+15. Call to Action
+    "Ready to Transform Your AI?" – Demo scheduling
+
+═══════════════════════════════════════════════════════════════════════════════
+RECOMMENDED PREPARATION TIMELINE
+═══════════════════════════════════════════════════════════════════════════════
+
+1 WEEK BEFORE PITCH:
+  [ ] Read SPEAKER_NOTES.md (30 min)
+  [ ] Identify audience type (investor/enterprise/technical/integrator)
+  [ ] Read audience-specific section in SPEAKER_NOTES.md (15 min)
+  [ ] Plan customizations (1-2 slides to edit)
+
+3 DAYS BEFORE PITCH:
+  [ ] Print SPEAKER_NOTES.md (or prepare for 2nd screen)
+  [ ] Practice with deck once (15 min)
+  [ ] Customize 1-2 slides with company name/logo
+  [ ] Test PRISM demo locally (localStorage:8501)
+
+DAY OF PITCH:
+  [ ] Practice with full setup 1-2 times (30 min)
+  [ ] Test audio/projector/display (10 min)
+  [ ] Have backup: pre-recorded demo video on USB
+  [ ] Print 1-page cheat sheet with key talking points
+  [ ] Have contact cards ready for follow-up
+
+═══════════════════════════════════════════════════════════════════════════════
+PRESENTATION TIMING BREAKDOWN
+═══════════════════════════════════════════════════════════════════════════════
+
+OPENING (Slides 1-3): 2 minutes
+  Slide 1: Title                           (30 sec)
+  Slide 2: Problem                         (45 sec)
+  Slide 3: Solution                        (45 sec)
+
+DEEP DIVE (Slides 4-8): 4 minutes
+  Slide 4: Capabilities                    (45 sec)
+  Slide 5: Tech Stack                      (45 sec)
+  Slide 6: Architecture                    (60 sec)
+  Slide 7: Security                        (45 sec)
+  Slide 8: UI                              (45 sec)
+
+USE CASES & DIFFERENTIATION (Slides 9-10): 2 minutes
+  Slide 9: Use Cases                       (60 sec)
+  Slide 10: Why PRISM                      (60 sec)
+
+CLOSE (Slides 11-15): 4 minutes
+  Slide 11: Roadmap                        (45 sec)
+  Slide 12: Performance                    (45 sec)
+  Slide 13: Getting Started                (45 sec)
+  Slide 14: ROI                            (45 sec)
+  Slide 15: CTA                            (60 sec)
+
+TOTAL DECK: 12 minutes
+Q&A SESSION: 15 minutes (use SPEAKER_NOTES.md for objections)
+TOTAL MEETING: ~27 minutes
+
+═══════════════════════════════════════════════════════════════════════════════
+PRESENTATION FLOW & STORYTELLING
+═══════════════════════════════════════════════════════════════════════════════
+
+ACT 1: PROBLEM (The Hook)
+  Start: "How many of you have seen AI give confident-but-wrong answers?"
+  Build: Show real pain points (hallucinations, compliance, trust)
+  Transition: "That's what PRISM solves."
+
+ACT 2: SOLUTION (The Vision)
+  Introduce: Multi-agent AI with groundedness scoring
+  Show: How it works (architecture & guardrails)
+  Prove: Real technology (proven stack, production-ready)
+
+ACT 3: USE CASES (The Reality Check)
+  Demonstrate: Real-world applications
+  Differentiate: Why PRISM vs. alternatives
+  Build: Confidence ("This is not vaporware")
+
+ACT 4: BUSINESS CASE (The Ask)
+  Show: Roadmap (momentum & vision)
+  Prove: Metrics (quality & operations)
+  Close: Easy setup → Quick value
+  Call to Action: "Demo time this week?"
+
+═══════════════════════════════════════════════════════════════════════════════
+AUDIENCE-SPECIFIC MODIFICATIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+INVESTORS:
+  Focus On: Slides 10-14 (differentiation, roadmap, ROI)
+  Customize: Add TAM/SAM/SOM, go-to-market strategy, funding needs
+  Talking Point: "Enterprise desperately needs trustworthy AI. PRISM is the bridge."
+  Time Saved Talking: Slides 5-7 (technical deep dive less important)
+
+ENTERPRISE BUYERS:
+  Focus On: Slides 7, 12-13 (security, setup, performance)
+  Customize: Add case studies, customer testimonials, SLAs
+  Talking Point: "Deploy in 30 min. Full audit trail. Compliance-ready."
+  Time Saved Talking: Slides 11 (roadmap less urgent)
+
+TECHNICAL TEAMS:
+  Focus On: Slides 5-6, 11 (tech stack, architecture, extensibility)
+  Customize: Add code examples, API reference, benchmark results
+  Talking Point: "Built on proven tech. Easy to integrate and extend."
+  Time Saved Talking: Slides 9 (use cases less interesting)
+
+INTEGRATORS/PARTNERS:
+  Focus On: Slides 5, 11 (API-first, MCP expansion)
+  Customize: Add integration diagrams, pricing tiers, partner program
+  Talking Point: "PRISM as your data backend. Phase 2 MCP = open ecosystem."
+  Time Saved Talking: Slides 14 (ROI less relevant; focus on partnership value)
+
+═══════════════════════════════════════════════════════════════════════════════
+COMMON OBJECTIONS & RESPONSES
+═══════════════════════════════════════════════════════════════════════════════
+
+See SPEAKER_NOTES.md for full responses including bridges to talking points.
+Quick Reference:
+
+1. "This seems like ChatGPT with extra steps"
+   → Hallucinations + sources + approval gates = production-readiness
+
+2. "Can't we build this ourselves?"
+   → 6 months vs. 30 min. We've done the engineering. You get to value.
+
+3. "How is this different from enterprise search?"
+   → Search retrieves docs. PRISM synthesizes + scores confidentially.
+
+4. "What if guardrails block legitimate requests?"
+   → Tunable thresholds. Bias toward safety by default.
+
+5. "What about data privacy?"
+   → Runs in your infrastructure. Your data never leaves.
+
+6. "What's your latency?"
+   → 300-500ms median. Fast enough for conversational UX.
+
+7. "What if an agent fails?"
+   → Exponential backoff + GPT-4o fallback. User never sees crash.
+
+8. "How do you prevent prompt injection?"
+   → Double-layered: guardrail + system prompt design.
+
+═══════════════════════════════════════════════════════════════════════════════
+POST-PITCH FOLLOW-UP CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+SAME DAY (within 2 hours):
+  [ ] Send thank-you email with deck PDF + speaker notes
+  [ ] Include specific next steps (e.g., "Let's schedule a technical review")
+  [ ] Add your contact info + 2-3 calendar availability options
+  [ ] Mention: "I took notes on X, Y, Z – happy to dive deeper"
+
+WITHIN 3 DAYS:
+  [ ] If demo booked: prepare tailored version for their use case
+  [ ] If hesitant: send 1-page case study or customer success story
+  [ ] If quiet: schedule follow-up call ("Just checking in re: PRISM")
+
+WITHIN 1 WEEK:
+  [ ] If interested: propose POC timeline + scope + pricing
+  [ ] If not ready: add to quarterly update email list
+  [ ] Log: questions asked, objections raised, interest level
+
+═══════════════════════════════════════════════════════════════════════════════
+DELIVERY FORMATS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. POWERPOINT (Live Presentation)
+   File: PRISM_Sales_Pitch.pptx
+   Usage: In-person meetings, investor meetings, conferences
+   Tools: PowerPoint presenter mode, projector, backup USB
+
+2. PDF (Read-Only Sharing)
+   Export: File → Export as PDF from PowerPoint
+   Usage: Email, asynchronous review, printing
+   Advantage: Prevents accidental edits
+
+3. GOOGLE SLIDES (Collaborative)
+   Upload: .pptx to Google Drive → Open with Google Slides
+   Usage: Team feedback, remote sessions, version control
+   Sharing: "Anyone with link can view/edit"
+
+4. VIDEO (Async Consumption)
+   Record: Zoom/Loom with narration
+   Time: 15-20 minutes (includes speaking)
+   Upload: YouTube, Vimeo, email link
+   Usage: Send to distributed teams, recorded demos
+
+═══════════════════════════════════════════════════════════════════════════════
+CUSTOMIZATION CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+MUST-DOS (for any pitch):
+  [ ] Customize Slide 9 use cases to match their industry
+  [ ] Add their company name to Slide 2 ("How X is solving hallucinations…")
+  [ ] Research their pain points before opening deck
+
+NICE-TO-HAVES (for prepared pitches):
+  [ ] Replace crystal ball emoji with company logo
+  [ ] Add customer quote on Slide 10
+  [ ] Customize roadmap dates to match internal timeline
+  [ ] Insert case study as new slide after Slide 9
+
+FOR TAILORED VERSIONS:
+  [ ] New slide: Customer testimonials (insert after Slide 10)
+  [ ] New slide: Pricing tiers & packages (before Slide 14)
+  [ ] Modified Slide 14: Industry-specific ROI calculation
+  [ ] Modified Slide 12: Metrics relevant to their domain
+
+═══════════════════════════════════════════════════════════════════════════════
+KEY SUCCESS FACTORS
+═══════════════════════════════════════════════════════════════════════════════
+
+Before Pitch:
+  ✅ Practice 2-3 times (internalize flow, not read from screen)
+  ✅ Customize for audience (tailor talk, not generic pitch)
+  ✅ Have PRISM demo ready (show live system, not just theory)
+  ✅ Print speaker notes (reference, not memorized)
+
+During Pitch:
+  ✅ Eye contact & energy (engagement > perfection)
+  ✅ Pause for questions (don't rush, let it sink in)
+  ✅ Tell stories not features (people remember narrative)
+  ✅ Always bridge to business impact (why should they care?)
+
+After Pitch:
+  ✅ Send follow-up same day (momentum is everything)
+  ✅ Reference their questions ("Re: your question about X…")
+  ✅ Offer next step, give choice (not open-ended)
+  ✅ Log feedback for next pitch (continuous improvement)
+
+═══════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Problem: Projector won't connect
+Solution: Have USB backup, test HDMI in advance, bring adapters
+
+Problem: PRISM demo goes down
+Solution: Keep pre-recorded demo video, talk through features manually
+
+Problem: Audience asks technical question you don't know
+Solution: "Great question. Let me follow up with details and send you the answer."
+
+Problem: They seem disengaged
+Solution: Ask them a question. Move to demo. Ask "What's your biggest concern?"
+
+Problem: Time running out
+Solution: Jump to Slide 14 (ROI) + 15 (CTA). Save details for follow-up call.
+
+═══════════════════════════════════════════════════════════════════════════════
+RESOURCES & REFERENCES
+═══════════════════════════════════════════════════════════════════════════════
+
+Project Documentation:
+  • README.md – Full project overview
+  • AGENT_FLOW_DIAGRAM.md – Architecture deep dive
+  • app.py – Live application code
+
+Sales Materials:
+  • PRISM_Sales_Pitch.pptx – Main deck
+  • SPEAKER_NOTES.md – Presenter guide
+  • PITCH_DECK_GUIDE.md – Slide reference
+  • README_SALES_MATERIALS.md – Operational procedures
+
+External:
+  • Anthropic docs: anthropic.com (Claude specs, pricing)
+  • ChromaDB docs: docs.trychroma.com (vector database)
+  • Streamlit docs: docs.streamlit.io (UI framework)
+
+═══════════════════════════════════════════════════════════════════════════════
+VERSION HISTORY
+═══════════════════════════════════════════════════════════════════════════════
+
+v1.0 (June 16, 2026) – Initial complete sales package
+  • 15-slide professionally designed presentation
+  • Complete speaker notes with talking points + objections
+  • Slide-by-slide guide with presenter tips
+  • Operational procedures & follow-up checklist
+  • Audience-specific customization strategies
+  • Ready to present to investors, clients, stakeholders
+
+═══════════════════════════════════════════════════════════════════════════════
+
+For questions or updates, refer to README_SALES_MATERIALS.md
+
+Good luck! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════

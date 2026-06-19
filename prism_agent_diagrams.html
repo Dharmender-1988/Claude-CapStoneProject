@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRISM Agent Architecture & Flow Diagrams</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            color: #e6edf3;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1f3a 0%, #0d1b2a 50%, #1a1f3a 100%);
+            border-bottom: 2px solid #30363d;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #58a6ff, #bc8cff, #ff7b72);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: #8b949e;
+            font-size: 1.1em;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #30363d;
+            padding-bottom: 15px;
+            justify-content: center;
+        }
+
+        .nav-button {
+            padding: 10px 20px;
+            background: #21262d;
+            border: 1px solid #30363d;
+            color: #58a6ff;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover, .nav-button.active {
+            background: #0d419f;
+            border-color: #58a6ff;
+            color: #fff;
+        }
+
+        .diagram-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .diagram-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .diagram-container {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            overflow-x: auto;
+        }
+
+        .diagram-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #58a6ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .diagram-title::before {
+            content: '🔹';
+            font-size: 1.2em;
+        }
+
+        .diagram-description {
+            color: #8b949e;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #161b22;
+            border-left: 3px solid #30363d;
+            border-radius: 4px;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            background: #0d1117;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .legend {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        .legend-item {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #8b949e;
+            border-top: 1px solid #30363d;
+            margin-top: 40px;
+        }
+
+        .footer a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .nav-button {
+                width: 100%;
+                text-align: left;
+            }
+
+            .mermaid {
+                font-size: 0.8em;
+            }
+        }
+
+        .diagram-container svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #8b949e;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔮 PRISM Agent Architecture</h1>
+        <p>Multi-Agent RAG System with Claude Opus & Open-AI Agents</p>
+    </div>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="nav-button active" onclick="switchTab(0)">🧠 Orchestration Flow</button>
+            <button class="nav-button" onclick="switchTab(1)">⚙️ Tool Execution Hooks</button>
+            <button class="nav-button" onclick="switchTab(2)">🔍 RAG Pipeline</button>
+            <button class="nav-button" onclick="switchTab(3)">✅ Groundedness Validator</button>
+            <button class="nav-button" onclick="switchTab(4)">🌤️ Weather/News HITL</button>
+            <button class="nav-button" onclick="switchTab(5)">🔄 Fallback & Error</button>
+            <button class="nav-button" onclick="switchTab(6)">⏱️ Rate Limiting</button>
+            <button class="nav-button" onclick="switchTab(7)">📊 Q&A Sequence</button>
+        </div>
+
+        <!-- Diagram 1: Main Orchestration Flow -->
+        <div id="diagram0" class="diagram-section active">
+            <div class="diagram-container">
+                <div class="diagram-title">Main Orchestration Flow</div>
+                <div class="diagram-description">
+                    Complete end-to-end flow from user input through guardrails, agent routing, tool execution,
+                    validation, and final response with audit logging.
+                </div>
+                <div class="mermaid">
+graph TD
+    User["👤 User<br/>Streamlit UI"]
+
+    User -->|Question submitted| Orchestrator["🧠 PRISM Orchestrator<br/>(Claude Opus)"]
+
+    Orchestrator -->|Input Validation| Guards["🔐 Guardrails<br/>• Injection<br/>• SQL Injection<br/>• PII Detection"]
+
+    Guards -->|Safe input| Router{Intent<br/>Classification}
+
+    Router -->|Employee Query| SQLAgent["🗄️ SQL Agent<br/>(ORM-only)"]
+    Router -->|KB Lookup| RAGAgent["🔍 RAG Agent<br/>(Semantic Search)"]
+    Router -->|Live Data| WeatherAgent["🌤️ Weather/News Agent<br/>(Tavily Integration)"]
+    Router -->|Validation| CriticAgent["✅ Validation Critic<br/>(Groundedness Check)"]
+
+    SQLAgent -->|Tool: get_employees| SQLiteDB["📊 SQLite<br/>500 Employees"]
+    RAGAgent -->|Tool: chroma_query| ChromaDB["📚 ChromaDB<br/>Knowledge Base"]
+    WeatherAgent -->|Tool: fetch_weather/news| TavilyAPI["🌐 Tavily API"]
+
+    SQLiteDB -->|Query Results| SQLAgent
+    ChromaDB -->|Semantic Results| RAGAgent
+    TavilyAPI -->|Live Data| WeatherAgent
+
+    WeatherAgent -->|embed_and_upsert| HITL["✋ HITL Gate<br/>Human Approval"]
+
+    HITL -->|Approved| ChromaDB
+    HITL -->|Rejected| Logger["📝 Audit Log"]
+
+    SQLAgent -->|Result| Aggregator["📦 Response<br/>Aggregation"]
+    RAGAgent -->|Result| Aggregator
+    WeatherAgent -->|Result| Aggregator
+
+    Aggregator -->|Generated Response| CriticAgent
+
+    CriticAgent -->|Groundedness Score| Formatter["🎨 Response Format<br/>+ Badge<br/>🟢/🟡/🔴"]
+
+    Formatter -->|Final Response<br/>+ Sources| User
+    Formatter -->|Audit Event| Logger
+
+    Logger -->|Trace Data| SystemTab["📊 System Tab<br/>Audit Dashboard"]
+                </div>
+                <div class="legend">
+                    <div class="legend-item">🧠 = Agent</div>
+                    <div class="legend-item">⚙️ = Tool/Process</div>
+                    <div class="legend-item">💾 = Data Source</div>
+                    <div class="legend-item">✋ = Human-in-the-Loop Gate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagram 2: Tool Execution & Hooks -->
+        <div id="diagram1" class="diagram-section">
+            <div class="diagram-container">
+                <div class="diagram-title">Tool Execution & Hooks</div>
+                <div class="diagram-description">
+                    PreToolUseHook enforces rate limiting, auth checks, and parameter sanitization before execution.
+                    PostToolUseHook logs duration, status, and audit trail for every tool call.
+                </div>
+                <div class="mermaid">
+graph LR
+    subgraph PreHook["🔴 PreToolUseHook"]
+        RateLimit["Rate Limit<br/>Check<br/>10 calls/min"]
+        AuthCheck["Auth<br/>Verify"]
+        ParamSanitize["Param<br/>Sanitization"]
+    end
+
+    subgraph ToolExecution["⚙️ Tool Execution"]
+        RunTool["Execute<br/>Agent Tool"]
+        ErrorHandle["Error<br/>Handling"]
+    end
+
+    subgraph PostHook["🟢 PostToolUseHook"]
+        Logging["Log<br/>Duration<br/>Status"]
+        Audit["Record<br/>Audit<br/>Trail"]
+    end
+
+    PreHook -->|Pass| ToolExecution
+    PreHook -->|Fail| Reject["❌ Reject<br/>Tool Call"]
+
+    ToolExecution -->|Success| PostHook
+    ToolExecution -->|Error| PostHook
+
+    PostHook -->|Complete| Result["✅ Return<br/>Result"]
+
+    Reject -->|Log| SystemTab["📊 Audit Log"]
+    PostHook -->|Log| SystemTab
+                </div>
+                <div class="legend">
+                    <div class="legend-item">🔴 = Pre-execution validation</div>
+                    <div class="legend-item">🟢 = Post-execution logging</div>
+                    <div class="legend-item">❌ = Rejection point</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagram 3: RAG Pipeline -->
+        <div id="diagram2" class="diagram-section">
+            <div class="diagram-container">
+                <div class="diagram-title">RAG Pipeline Detail</div>
+                <div class="diagram-description">
+                    Semantic search flow: Location normalization → Query embedding → ChromaDB cosine similarity
+                    search → Relevance filtering → Result retrieval.
+                </div>
+                <div class="mermaid">
+graph TD
+    UserQuery["👤 User Query<br/>e.g., 'Weather in Delhi?'"]
+
+    UserQuery -->|Normalize| LocationNorm["📍 Location<br/>Normalization<br/>delhi → Delhi"]
+
+    LocationNorm -->|Create Embedding| EmbedQuery["🧮 Generate Query<br/>Embedding<br/>(EMBEDDING_MODEL)"]
+
+    EmbedQuery -->|Cosine Similarity| ChromaSearch["🔍 ChromaDB Search<br/>top_k=5"]
+
+    ChromaSearch -->|Retrieve| Chunks["📄 Retrieved Chunks<br/>score: 0.0-1.0"]
+
+    Chunks -->|Filter| Threshold["🔀 Relevance<br/>Threshold Check"]
+
+    Threshold -->|Pass| RetrievalResult["✅ RetrievalResult<br/>chunks + metadata<br/>+ confidence"]
+    Threshold -->|Fail| Fallback["⚠️ Query KB<br/>directly or<br/>ask Orchestrator"]
+
+    RetrievalResult -->|Return| Orchestrator["🧠 Orchestrator<br/>Synthesizes<br/>Response"]
+    Fallback -->|Return| Orchestrator
+                </div>
+                <div class="legend">
+                    <div class="legend-item">🧮 = Vector embedding</div>
+                    <div class="legend-item">📍 = Location mapping</div>
+                    <div class="legend-item">🔀 = Quality filtering</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagram 4: Groundedness Validation -->
+        <div id="diagram3" class="diagram-section">
+            <div class="diagram-container">
+                <div class="diagram-title">Groundedness Validation Pipeline</div>
+                <div class="diagram-description">
+                    Every response is validated for factual accuracy and scored 0.0-1.0. Scores determine
+                    confidence badges: 🟢 ≥85%, 🟡 70-84%, 🔴 <70%.
+                </div>
+                <div class="mermaid">
+graph TD
+    Response["📝 Generated<br/>Response"]
+
+    Response -->|Fact Check| ValidationCritic["✅ ValidationCritic<br/>Agent"]
+
+    ValidationCritic -->|Analyze| FactCheck["🔍 Fact Checking<br/>• Cross-reference<br/>• Check sources<br/>• Detect hallucination"]
+
+    FactCheck -->|Score| Scoring["📊 Scoring Logic<br/>0.0 → 1.0"]
+
+    Scoring -->|≥0.85| HighConfidence["🟢 High Confidence<br/>Groundedness: ≥85%"]
+    Scoring -->|0.70-0.84| MediumConfidence["🟡 Medium Confidence<br/>Groundedness: 70-84%"]
+    Scoring -->|<0.70| LowConfidence["🔴 Low Confidence<br/>Groundedness: <70%"]
+
+    HighConfidence -->|Badge| UIDisplay["✨ Display in UI<br/>with green badge"]
+    MediumConfidence -->|Badge + Warning| UIDisplay
+    LowConfidence -->|Badge + Alert| UIDisplay
+
+    UIDisplay -->|Show Sources| SourceExpander["📖 Expandable<br/>Source Chunks<br/>• Location<br/>• Topic<br/>• Relevance<br/>• URL"]
+
+    SourceExpander -->|Render| User["👤 User"]
+                </div>
+                <div class="legend">
+                    <div class="legend-item">🟢 = High confidence (≥85%)</div>
+                    <div class="legend-item">🟡 = Medium confidence (70-84%)</div>
+                    <div class="legend-item">🔴 = Low confidence (<70%)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagram 5: Weather/News HITL -->
+        <div id="diagram4" class="diagram-section">
+            <div class="diagram-container">
+                <div class="diagram-title">Weather/News Ingestion & HITL Gate</div>
+                <div class="diagram-description">
+                    Live data ingestion from Tavily API requires human-in-the-loop approval before persisting
+                    to knowledge base. Complete audit trail maintained.
+                </div>
+                <div class="mermaid">
+graph TD
+    Trigger["🌤️ User Trigger:<br/>'Fetch weather<br/>in Bangalore'"]
+
+    Trigger -->|Call| WeatherAgent["🌤️ WeatherNewsAgent"]
+
+    WeatherAgent -->|Normalize Location| LocationMap["📍 Location Map<br/>bangalore → Bangalore"]
+
+    LocationMap -->|Query APIs| Tavily["🌐 Tavily API<br/>• fetch_weather<br/>• fetch_news"]
+
+    Tavily -->|Results| Extract["📄 Parse & Extract<br/>• Temperature<br/>• Conditions<br/>• News Items"]
+
+    Extract -->|Embed| EmbedResults["🧮 Embed with<br/>EMBEDDING_MODEL<br/>(ChromaDB format)"]
+
+    EmbedResults -->|Check Gate| HITLCheck{"⚠️ Needs<br/>Approval?<br/>embed_and_upsert<br/>needs_approval=True"}
+
+    HITLCheck -->|Yes| ApprovalPanel["✋ HITL Approval Panel<br/>Streamlit Widget<br/>Shows: chunk preview<br/>Score/Relevance<br/>Source URL"]
+
+    ApprovalPanel -->|User Action| Approve{Approve or<br/>Reject?}
+
+    Approve -->|✅ Approve| SaveKB["💾 Save to ChromaDB<br/>INSERT chunk<br/>+ metadata"]
+    Approve -->|❌ Reject| DiscardLog["📝 Log Rejection<br/>Reason<br/>User ID<br/>Timestamp"]
+
+    SaveKB -->|Success| UpdateUI["🔄 Update KB Tab<br/>Refresh chunk list<br/>Show new data"]
+    DiscardLog -->|Result| AuditTrail["📊 Audit Trail<br/>System Tab"]
+    UpdateUI -->|Notify| User["👤 User<br/>KB Updated"]
+                </div>
+                <div class="legend">
+                    <div class="legend-item">✋ = Human approval required</div>
+                    <div class="legend-item">💾 = Persistent storage</div>
+                    <div class="legend-item">📊 = Audit logging</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagram 6: Fallback & Error Handling -->
+        <div id="diagram5" class="diagram-section">
+            <div class="diagram-container">
+                <div class="diagram-title">Fallback & Error Handling</div>
+                <div class="diagram-description">
+                    Claude unavailable or rate-limited → Exponential backoff retry → LiteLLM GPT-4o fallback
+                    → Graceful failure with user-friendly error messages.
+                </div>
+                <div class="mermaid">
+graph TD
+    AgentCall["🧠 Agent Call<br/>Claude Opus"]
+
+    AgentCall -->|Success| ReturnResult["✅ Return<br/>Result"]
+
+    AgentCall -->|Error: Rate Limit| RetryBackoff["⏱️ Exponential<br/>Backoff<br/>attempt 1-3"]
+    AgentCall -->|Error: Unavailable| TryFallback["🔄 LiteLLM<br/>Fallback"]
+
+    RetryBackoff -->|Retry| AgentCall
+    RetryBackoff -->|Max Retries| TryFallback
+
+    TryFallback -->|Use GPT-4o| GPTCall["🤖 OpenAI<br/>GPT-4o"]
+
+    GPTCall -->|Success| Indicator["📢 Return + Indicator<br/>'Using GPT-4o'<br/>in UI"]
+    GPTCall -->|Fail| GracefulFail["❌ Graceful Failure<br/>User-Friendly<br/>Error Message"]
+
+    Indicator -->|Return| User["👤 User"]
+    GracefulFail -->|Return| User
+    ReturnResult -->|Return| User
+
+    GracefulFail -->|Log| AuditTrail["📊 System Tab<br/>Error Log"]
+                </div>
+                <div class="legend">
+                    <div class="legend-item">⏱️ = Exponential backoff (1-3 attempts)</div>
+                    <div class="legend-item">🔄 = Automatic failover</div>
+                    <div class="legend-item">❌ = Graceful degradation</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagram 7: Session & Rate Limiting -->
+        <div id="diagram6" class="diagram-section">
+            <div class="diagram-container">
+                <div class="diagram-title">Session & Rate Limiting</div>
+                <div class="diagram-description">
+                    Per-session tracking with per-agent rate limiters (10 calls/min). Backoff queue for
+                    requests exceeding limits. Complete counter persistence in audit log.
+                </div>
+                <div class="mermaid">
+graph TD
+    UserSession["👤 Session Start<br/>session_id = UUID"]
+
+    UserSession -->|Initialize| SessionContext["📋 SessionContext<br/>• API keys<br/>• Chat history<br/>• Agent call count<br/>• Approval queue<br/>• Config flags"]
+
+    SessionContext -->|Per Request| RateLimiter["⏱️ Rate Limiter<br/>Track per-agent calls"]
+
+    RateLimiter -->|SQLAgent: N calls| SQLCounter["Counter: SQL<br/>0-10/min"]
+    RateLimiter -->|RAGAgent: N calls| RAGCounter["Counter: RAG<br/>0-10/min"]
+    RateLimiter -->|WeatherAgent: N calls| WeatherCounter["Counter: Weather<br/>0-10/min"]
+
+    SQLCounter -->|Check| LimitCheck{Limit<br/>Exceeded?}
+    RAGCounter -->|Check| LimitCheck
+    WeatherCounter -->|Check| LimitCheck
+
+    LimitCheck -->|No| AllowCall["✅ Allow Call"]
+    LimitCheck -->|Yes| DenyCall["❌ Deny Call<br/>Suggest Retry"]
+
+    AllowCall -->|Execute| ToolRun["⚙️ Tool Execution"]
+    DenyCall -->|Wait| BackoffWait["⏳ Backoff Queue"]
+
+    ToolRun -->|Increment| Counters["Update<br/>Counters"]
+    BackoffWait -->|Retry| LimitCheck
+
+    Counters -->|Persist| AuditLog["📊 Audit Log<br/>System Tab"]
+                </div>
+                <div class="legend">
+                    <div class="legend-item">⏱️ = Per-agent rate limit (10/min)</div>
+                    <div class="legend-item">⏳ = Backoff queue for excess requests</div>
+                    <div class="legend-item">📊 = Persistent audit trail</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagram 8: Q&A Sequence -->
+        <div id="diagram7" class="diagram-section">
+            <div class="diagram-container">
+                <div class="diagram-title">Complete Q&A Sequence Diagram</div>
+                <div class="diagram-description">
+                    Step-by-step sequence of a multi-question query: employee count lookup + weather
+                    retrieval in parallel, validation, and final response delivery.
+                </div>
+                <div class="mermaid">
+sequenceDiagram
+    participant User as 👤 User
+    participant Streamlit as 🖥️ Streamlit UI
+    participant Orchestrator as 🧠 Orchestrator
+    participant Guards as 🔐 Guards
+    participant Agents as 🤖 Agents
+    participant Tools as ⚙️ Tools
+    participant Data as 💾 Data
+    participant Critic as ✅ Critic
+
+    User ->> Streamlit: Ask: "Employee count in Delhi?<br/>And weather there?"
+
+    Streamlit ->> Orchestrator: Submit question
+
+    Orchestrator ->> Guards: Validate input
+    Guards -->> Orchestrator: ✓ Safe
+
+    Orchestrator ->> Agents: Route intent (multitask)
+
+    par SQL Path
+        Agents ->> Tools: Call get_employees(location=Delhi)
+        Tools ->> Data: Query SQLite
+        Data -->> Tools: 60 records
+        Tools -->> Agents: EmployeeQueryResult
+    and RAG Path
+        Agents ->> Tools: Call chroma_query("weather Delhi")
+        Tools ->> Data: Search ChromaDB
+        Data -->> Tools: Top-3 chunks
+        Tools -->> Agents: RetrievalResult
+    end
+
+    Agents -->> Orchestrator: [result1] + [result2]
+
+    Orchestrator ->> Orchestrator: Synthesize response
+    Orchestrator ->> Critic: "60 employees in Delhi.<br/>Current temp: 32°C"
+
+    Critic ->> Critic: Fact check & grade
+    Critic -->> Orchestrator: groundedness=0.92
+
+    Orchestrator ->> Streamlit: Final response + 🟢 badge
+    Streamlit ->> User: Display with sources
+                </div>
+                <div class="legend">
+                    <div class="legend-item">par = Parallel execution</div>
+                    <div class="legend-item">✓ = Validation pass</div>
+                    <div class="legend-item">🟢 = High confidence badge</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>PRISM v1.0 • Multi-Agent RAG System with Claude Opus & OpenAI GPT-4o Fallback</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">
+            Documentation: <a href="file:///c/prism/AGENT_FLOW_DIAGRAM.md">AGENT_FLOW_DIAGRAM.md</a> |
+            <a href="file:///c/prism/MERMAID_DIAGRAM.md">MERMAID_DIAGRAM.md</a>
+        </p>
+    </div>
+
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            securityLevel: 'loose',
+            flowchart: {
+                curve: 'basis',
+                padding: 15
+            }
+        });
+
+        function switchTab(index) {
+            // Hide all diagrams
+            const sections = document.querySelectorAll('.diagram-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-button');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Show selected diagram
+            document.getElementById(`diagram${index}`).classList.add('active');
+
+            // Add active class to clicked button
+            buttons[index].classList.add('active');
+
+            // Re-render mermaid diagrams for the shown section
+            mermaid.contentLoaded();
+        }
+
+        // Handle window load
+        window.addEventListener('load', () => {
+            mermaid.contentLoaded();
+        });
+    </script>
+</body>
+</html>
